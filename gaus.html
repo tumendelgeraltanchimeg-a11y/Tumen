@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мандал ОБХ - ГАУС-101</title>
+
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-database-compat.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root{
+            --danger:#e63946;
+            --dark:#1d3557;
+            --success:#2ecc71;
+            --warning:#f59e0b;
+            --gray:#64748b;
+            --nema-blue:#1a73e8;
+            --bg:#f1f4f9;
+        }
+
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:var(--bg);
+            margin:0;
+            padding-bottom:30px;
+        }
+
+        .card{
+            background:white;
+            margin:10px;
+            padding:15px;
+            border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .section-title{
+            font-size:0.8rem;
+            font-weight:bold;
+            color:var(--gray);
+            text-transform:uppercase;
+            margin:10px 0;
+            display:block;
+            border-left:3px solid var(--nema-blue);
+            padding-left:8px;
+        }
+
+        input, select, textarea{
+            width:100%;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #cbd5e1;
+            margin-bottom:10px;
+            box-sizing:border-box;
+            font-size:14px;
+            background:white;
+        }
+
+        textarea{
+            resize:vertical;
+            min-height:90px;
+        }
+
+        .two-col{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:10px;
+        }
+
+        .member-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:10px;
+            margin-bottom:15px;
+        }
+
+        .member-item{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            background:#f8fafc;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid #e2e8f0;
+            font-size:13px;
+            cursor:pointer;
+        }
+
+        .mini-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr 1fr;
+            gap:10px;
+        }
+
+        .mini-box{
+            background:#f8fafc;
+            border:1px solid #e2e8f0;
+            border-radius:10px;
+            padding:10px;
+            font-size:13px;
+        }
+
+        .mini-box label{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            font-weight:600;
+            color:var(--dark);
+        }
+
+        .q-item{
+            background:white;
+            border-radius:10px;
+            padding:15px;
+            margin-bottom:15px;
+            border:1px solid #eee;
+        }
+
+        .ans-btns{
+            display:flex;
+            gap:10px;
+            margin:10px 0;
+        }
+
+        .ans-btns button{
+            flex:1;
+            padding:14px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            background:white;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.2s;
+        }
+
+        .active-risk{
+            background:var(--danger)!important;
+            color:white!important;
+            border-color:var(--danger)!important;
+        }
+
+        .active-safe{
+            background:var(--success)!important;
+            color:white!important;
+            border-color:var(--success)!important;
+        }
+
+        #risk-display{
+            font-size:40px;
+            font-weight:900;
+            color:var(--success);
+            text-align:center;
+        }
+
+        #risk-level-text{
+            text-align:center;
+            font-size:15px;
+            font-weight:800;
+            margin-top:8px;
+            color:var(--dark);
+        }
+
+        .btn-save{
+            width:calc(100% - 20px);
+            margin:0 10px;
+            padding:18px;
+            background:var(--dark);
+            color:white;
+            border:none;
+            border-radius:12px;
+            font-weight:bold;
+            font-size:1.05rem;
+            cursor:pointer;
+        }
+
+        #map{
+            height:180px;
+            border-radius:10px;
+            margin-bottom:10px;
+            z-index:1;
+        }
+
+        .inspector-name{
+            font-size:12px;
+            color:var(--nema-blue);
+            font-weight:bold;
+            background:#eef2ff;
+            padding:4px 10px;
+            border-radius:20px;
+        }
+
+        .q-img-preview{
+            width:100px;
+            height:100px;
+            object-fit:cover;
+            border-radius:8px;
+            margin-top:5px;
+            border:1px solid #ddd;
+        }
+
+        .remove-q-img{
+            background:#ff4d4d;
+            color:white;
+            border:none;
+            border-radius:50%;
+            width:22px;
+            height:22px;
+            cursor:pointer;
+            margin-left:-20px;
+            vertical-align:top;
+        }
+
+        .locked-note{
+            font-weight:bold;
+            color:var(--danger);
+            font-size:14px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:10px;
+            margin:15px 0;
+            background:#fff5f5;
+            padding:10px;
+            border-radius:8px;
+            border:1px dashed var(--danger);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="section-title">📍 Байршил тогтоолт</span>
+        <span id="ins-display" class="inspector-name">Алба хаагч</span>
+    </div>
+    <div id="map"></div>
+    <div id="gps-info" style="font-size:11px;text-align:center;color:var(--gray);">Координат: 0.00000, 0.00000</div>
+</div>
+
+<div class="card">
+    <span class="section-title">📝 Өрхийн бүртгэл</span>
+
+    <select id="sum-select">
+        <option value="">-- Сум сонгох --</option>
+        <option value="Мандал">Мандал</option>
+    </select>
+
+    <select id="bag-select" onchange="updateStreets()">
+        <option value="">-- Баг сонгох --</option>
+    </select>
+
+    <select id="street-select">
+        <option value="">-- Гудамж сонгох --</option>
+    </select>
+
+    <input type="text" id="door-num" placeholder="Хаалганы тоот / Хашааны дугаар">
+    <input type="text" id="full-address" placeholder="Дэлгэрэнгүй хаяг">
+
+    <div class="two-col">
+        <input type="text" id="p-last" placeholder="Овог">
+        <input type="text" id="p-first" placeholder="Нэр">
+    </div>
+
+    <div class="two-col">
+        <input type="tel" id="p-phone" placeholder="Утасны дугаар">
+        <input type="number" id="family-count" min="1" placeholder="Ам бүлийн тоо">
+    </div>
+
+    <span class="section-title">Мэдээлэл өгсөн хүн</span>
+    <div class="member-grid">
+        <label class="member-item"><span>Гэрийн эзэн</span><input type="radio" name="m-type" value="Гэрийн эзэн" checked></label>
+        <label class="member-item"><span>Гэр бүлийн гишүүн</span><input type="radio" name="m-type" value="Гэр бүлийн гишүүн"></label>
+        <label class="member-item"><span>Төрөл садан</span><input type="radio" name="m-type" value="Төрөл садан"></label>
+        <label class="member-item"><span>Бусад</span><input type="radio" name="m-type" value="Бусад"></label>
+    </div>
+
+    <div class="mini-grid">
+        <div class="mini-box">
+            <label><input type="checkbox" id="has-child"> Хүүхэдтэй</label>
+        </div>
+        <div class="mini-box">
+            <label><input type="checkbox" id="has-elderly"> Өндөр настан</label>
+        </div>
+        <div class="mini-box">
+            <label><input type="checkbox" id="has-disabled"> Хөгжлийн бэрхшээлтэй</label>
+        </div>
+    </div>
+
+    <input type="number" id="w-count" min="0" placeholder="Сэрэмжлүүлэг авсан хүний тоо">
+
+    <label class="locked-note">
+        <input type="checkbox" id="is-locked" onchange="toggleLocked()" style="width:20px;height:20px;margin:0;">
+        АЙЛ ЦООЖТОЙ (ЭЗГҮЙ)
+    </label>
+</div>
+
+<div id="q-container"></div>
+
+<div class="card">
+    <span class="section-title">📌 Тэмдэглэл</span>
+    <textarea id="note" placeholder="Шаардлагатай бол тэмдэглэл үлдээнэ үү"></textarea>
+</div>
+
+<div class="card">
+    <span class="section-title">Галын эрсдэлийн үнэлгээ</span>
+    <div id="risk-display">0%</div>
+    <div id="risk-level-text">Бага эрсдэл</div>
+</div>
+
+<button class="btn-save" id="saveBtn" onclick="saveData()">
+    <i class="fas fa-save"></i> ТАЙЛАН ХАДГАЛАХ
+</button>
+
+<script>
+    const firebaseConfig = {
+        databaseURL: "https://obgg-bb498-default-rtdb.firebaseio.com/"
+    };
+
+    if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+    }
+
+    const db = firebase.database();
+
+    document.getElementById("ins-display").innerText = "Алба хаагч";
+
+    const bagData = {
+        "Төмөр замчид": ["Баруун өлөнт", "Тайж", "Өртөө", "Дууш хайрхан"],
+        "Ширхэнцэг": ["Ширхэнцэг", "Улиастай", "Хайлааст", "Шар толгой", "Мандал хайрхан"],
+        "Баянсуудал": ["Хөгжил", "Банябүрд", "Рашаант", "Баянсуудал", "Баянбулаг"],
+        "Хэрх": ["Сүүлтолгой", "Дэнж", "Гүн худаг", "Эрдэнэтолгой", "Холбоотолгой"],
+        "Түнхэл": ["Дэнж", "Гүн худаг", "Замчид", "Баатарван", "Хайрхан", "Хараа", "Чагтагат", "Нарстай"],
+        "Баянхангай": ["Номт", "Дунд-Өлөнт", "Баянхангай", "Депо", "Орхироо"],
+        "Минжийнхангай": ["Худалдааны", "Минжийнхангай", "Наран"],
+        "Тарни": ["Хужир нуга", "Толгойт", "Билүүт", "Дэнж", "Булаг", "Хангай"],
+        "Баян-Арцат": ["Үйлчилгээ", "Арцат", "Аварга", "Найрамдал"]
+    };
+
+    let activeQuestions = [
+        "Газны баллон аюулгүй байдал хангасан уу?",
+        "Цахилгааны утас ил задгай, холболт муу байна уу?",
+        "Пийшин, зуухны өмнө хамгаалалтын төмөр байгаа юу?",
+        "Яндангийн залгаа, тусгаарлалт стандарт хангасан уу?",
+        "Үнс нурмаа ил задгай асгадаг уу?",
+        "Гал унтраагуур, багаж хэрэгсэл байгаа юу?"
+    ];
+
+    let answers = {};
+    let questionImages = {};
+    let map, marker, userPos;
+    let gpsWatchId = null;
+    let lastGpsTime = null;
+
+    function renderQs() {
+        const container = document.getElementById("q-container");
+        container.innerHTML = `<div style="padding:0 10px;"><span class="section-title">📋 Шалгалтын асуултууд</span></div>`;
+
+        activeQuestions.forEach((q, i) => {
+            container.innerHTML += `
+                <div class="q-item" style="margin:0 10px 15px 10px;">
+                    <div style="font-weight:bold;margin-bottom:10px;font-size:14px;color:var(--dark);">${i + 1}. ${q}</div>
+                    <div class="ans-btns">
+                        <button type="button" id="btn-yes-${i}" onclick="setAns(${i}, 1)">ТИЙМ</button>
+                        <button type="button" id="btn-no-${i}" onclick="setAns(${i}, 0)">ҮГҮЙ</button>
+                    </div>
+                    <div class="q-img-box">
+                        <input type="file" accept="image/*" capture="camera" onchange="handleQImage(event, ${i})">
+                        <div id="q-preview-container-${i}" style="display:none;margin-top:10px;">
+                            <img id="q-preview-${i}" class="q-img-preview" src="#">
+                            <button onclick="removeQImage(${i})" class="remove-q-img" type="button">×</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function handleQImage(event, index) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = e => {
+            const img = new Image();
+            img.src = e.target.result;
+
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const MAX_WIDTH = 800;
+
+                let width = img.width;
+                let height = img.height;
+
+                if (width > MAX_WIDTH) {
+                    height *= MAX_WIDTH / width;
+                    width = MAX_WIDTH;
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, width, height);
+
+                const compressedBase64 = canvas.toDataURL("image/jpeg", 0.6);
+                questionImages[index] = compressedBase64;
+
+                document.getElementById(`q-preview-${index}`).src = compressedBase64;
+                document.getElementById(`q-preview-container-${index}`).style.display = "inline-block";
+            };
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    function removeQImage(index) {
+        delete questionImages[index];
+        document.getElementById(`q-preview-container-${index}`).style.display = "none";
+    }
+
+    function setAns(i, val) {
+        answers[i] = val;
+        document.getElementById(`btn-yes-${i}`).className = val === 1 ? "active-risk" : "";
+        document.getElementById(`btn-no-${i}`).className = val === 0 ? "active-safe" : "";
+        calculateRisk();
+    }
+
+    function getRiskLevel(percent) {
+        if (percent >= 70) return { text: "Өндөр эрсдэл", color: "var(--danger)" };
+        if (percent >= 40) return { text: "Дунд эрсдэл", color: "var(--warning)" };
+        return { text: "Бага эрсдэл", color: "var(--success)" };
+    }
+
+    function calculateRisk() {
+        const total = activeQuestions.length;
+        const yesCount = Object.values(answers).filter(v => v === 1).length;
+        const percent = total ? Math.round((yesCount / total) * 100) : 0;
+
+        const display = document.getElementById("risk-display");
+        const levelText = document.getElementById("risk-level-text");
+        const risk = getRiskLevel(percent);
+
+        display.innerText = percent + "%";
+        display.style.color = risk.color;
+        levelText.innerText = risk.text;
+        levelText.style.color = risk.color;
+    }
+
+    function updateStreets() {
+        const bag = document.getElementById("bag-select").value;
+        const sSelect = document.getElementById("street-select");
+
+        sSelect.innerHTML = '<option value="">-- Гудамж сонгох --</option>';
+
+        if (bag && bagData[bag]) {
+            bagData[bag].forEach(s => {
+                sSelect.innerHTML += `<option value="${s}">${s}</option>`;
+            });
+        }
+    }
+
+    function getLocation() {
+        if (!navigator.geolocation) {
+            document.getElementById("gps-info").innerText = "GPS дэмжигдэхгүй байна.";
+            return;
+        }
+
+        gpsWatchId = navigator.geolocation.watchPosition(
+            pos => {
+                userPos = pos.coords;
+                lastGpsTime = Date.now();
+
+                const latLng = [userPos.latitude, userPos.longitude];
+
+                if (!map) {
+                    map = L.map("map").setView(latLng, 18);
+
+                    L.tileLayer("https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+                        subdomains: ["mt0", "mt1", "mt2", "mt3"],
+                        maxZoom: 21
+                    }).addTo(map);
+
+                    marker = L.marker(latLng, { draggable: false }).addTo(map);
+                } else {
+                    marker.setLatLng(latLng);
+                    map.setView(latLng, map.getZoom() < 18 ? 18 : map.getZoom());
+                }
+
+                const accuracy = Math.round(userPos.accuracy || 0);
+
+                document.getElementById("gps-info").innerText =
+                    `Координат: ${userPos.latitude.toFixed(5)}, ${userPos.longitude.toFixed(5)} | Нарийвчлал: ${accuracy}м`;
+            },
+            err => {
+                document.getElementById("gps-info").innerText = "GPS идэвхгүй байна.";
+                console.error(err);
+            },
+            {
+                enableHighAccuracy: true,
+                maximumAge: 0,
+                timeout: 15000
+            }
+        );
+    }
+
+    function toggleLocked() {
+        const locked = document.getElementById("is-locked").checked;
+        const qCont = document.getElementById("q-container");
+
+        qCont.style.opacity = locked ? "0.3" : "1";
+        qCont.style.pointerEvents = locked ? "none" : "auto";
+
+        if (locked) {
+            answers = {};
+            questionImages = {};
+            renderQs();
+            calculateRisk();
+        }
+    }
+
+    function saveData() {
+        const sum = document.getElementById("sum-select").value;
+        const bag = document.getElementById("bag-select").value;
+        const street = document.getElementById("street-select").value;
+        const door = document.getElementById("door-num").value.trim();
+        const fullAddress = document.getElementById("full-address").value.trim();
+        const pLast = document.getElementById("p-last").value.trim();
+        const pFirst = document.getElementById("p-first").value.trim();
+        const pPhone = document.getElementById("p-phone").value.trim();
+
+        if (!sum || !bag || !street || !pFirst || !pPhone) {
+            alert("Мэдээлэл дутуу байна!");
+            return;
+        }
+
+        if (!userPos) {
+            alert("GPS байршил олдоогүй байна. Байршлаа асаагаад дахин оролдоно уу.");
+            return;
+        }
+
+        const gpsAgeSeconds = lastGpsTime ? Math.floor((Date.now() - lastGpsTime) / 1000) : 9999;
+        if (gpsAgeSeconds > 20) {
+            alert("GPS байршил хуучирсан байна. Тухайн хаяг дээрээ очоод дахин оролдоно уу.");
+            return;
+        }
+
+        const accuracy = userPos.accuracy || 9999;
+        if (accuracy > 30) {
+            alert("GPS нарийвчлал муу байна. Гадаа эсвэл хашаан дээр очиж дахин оролдоно уу.");
+            return;
+        }
+
+        const btn = document.getElementById("saveBtn");
+        btn.disabled = true;
+        btn.innerHTML = "ХАДГАЛЖ БАЙНА...";
+
+        const riskPercent = parseInt(document.getElementById("risk-display").innerText) || 0;
+        const riskInfo = getRiskLevel(riskPercent);
+
+        const data = {
+            inspector: "Алба хаагч",
+
+            address: {
+                sum: sum,
+                bag: bag,
+                street: street,
+                door: door,
+                fullAddress: fullAddress
+            },
+
+            household: {
+                lastName: pLast,
+                firstName: pFirst,
+                phone: pPhone,
+                memberType: document.querySelector('input[name="m-type"]:checked').value,
+                familyCount: parseInt(document.getElementById("family-count").value || "0"),
+                warningCount: parseInt(document.getElementById("w-count").value || "0"),
+                hasChild: document.getElementById("has-child").checked,
+                hasElderly: document.getElementById("has-elderly").checked,
+                hasDisabled: document.getElementById("has-disabled").checked
+            },
+
+            inspection: {
+                isLocked: document.getElementById("is-locked").checked,
+                answers: answers,
+                images: questionImages,
+                note: document.getElementById("note").value.trim()
+            },
+
+            risk: {
+                score: riskPercent,
+                level: riskInfo.text
+            },
+
+            location: {
+                lat: userPos.latitude,
+                lng: userPos.longitude,
+                accuracy: userPos.accuracy || null,
+                capturedAt: lastGpsTime
+            },
+
+            timestamp: firebase.database.ServerValue.TIMESTAMP
+        };
+
+        db.ref("gaus_inspections").push(data)
+            .then(() => {
+                alert("Амжилттай хадгалагдлаа!");
+                location.reload();
+            })
+            .catch(err => {
+                alert("Алдаа: " + err.message);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-save"></i> ТАЙЛАН ХАДГАЛАХ';
+            });
+    }
+
+    window.onload = () => {
+        const bSelect = document.getElementById("bag-select");
+
+        for (let bag in bagData) {
+            bSelect.innerHTML += `<option value="${bag}">${bag}</option>`;
+        }
+
+        renderQs();
+        calculateRisk();
+        getLocation();
+    };
+</script>
+</body>
+</html>

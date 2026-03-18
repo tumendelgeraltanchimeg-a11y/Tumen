@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мэдээ мэдээлэл</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --primary:#2563eb;
+      --primary-dark:#1e3a8a;
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border:#e2e8f0;
+      --success:#16a34a;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 12px 30px rgba(15,23,42,0.08);
+      --radius:24px;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      background:linear-gradient(180deg,#eef4ff 0%, #f8fbff 220px, var(--bg) 220px);
+      color:var(--text);
+    }
+
+    .topbar{
+      max-width:1100px;
+      margin:0 auto;
+      padding:22px 20px 0;
+    }
+
+    .back-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:#0f172a;
+      color:#fff;
+      text-decoration:none;
+      padding:12px 18px;
+      border-radius:14px;
+      font-weight:700;
+      box-shadow:var(--shadow);
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px 20px 40px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:var(--shadow);
+      margin-bottom:24px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .hero h1{
+      font-size:34px;
+      margin-bottom:10px;
+      font-weight:800;
+    }
+
+    .hero p{
+      max-width:650px;
+      line-height:1.6;
+      color:rgba(255,255,255,0.9);
+    }
+
+    .hero-badge{
+      background:rgba(255,255,255,0.16);
+      border:1px solid rgba(255,255,255,0.18);
+      padding:14px 18px;
+      border-radius:18px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .layout{
+      display:grid;
+      grid-template-columns:300px 1fr;
+      gap:22px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:1px solid var(--border);
+    }
+
+    .side-card{
+      padding:22px;
+      align-self:start;
+    }
+
+    .side-title{
+      font-size:18px;
+      font-weight:800;
+      margin-bottom:16px;
+    }
+
+    .info-item{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:14px 0;
+      border-bottom:1px solid #eef2f7;
+    }
+
+    .info-item:last-child{
+      border-bottom:none;
+      padding-bottom:0;
+    }
+
+    .info-icon{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:#eff6ff;
+      color:var(--primary);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+
+    .info-item strong{
+      display:block;
+      margin-bottom:4px;
+      font-size:15px;
+    }
+
+    .info-item span{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .news-wrap{
+      padding:26px;
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:16px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .section-head h2{
+      font-size:24px;
+      font-weight:800;
+      margin-bottom:8px;
+    }
+
+    .section-head p{
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .news-pill{
+      background:#ecfdf3;
+      color:var(--success);
+      font-weight:800;
+      padding:10px 14px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+
+    .news-item{
+      border:1px solid #e8eef7;
+      background:#fbfdff;
+      border-radius:20px;
+      padding:22px;
+      margin-bottom:16px;
+      transition:0.2s ease;
+    }
+
+    .news-item:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 24px rgba(15,23,42,0.06);
+    }
+
+    .news-meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .tag.blue{
+      background:#dbeafe;
+      color:#1d4ed8;
+    }
+
+    .tag.orange{
+      background:#fef3c7;
+      color:#b45309;
+    }
+
+    .tag.red{
+      background:#fee2e2;
+      color:#b91c1c;
+    }
+
+    .news-title{
+      font-size:22px;
+      font-weight:800;
+      margin-bottom:10px;
+      line-height:1.4;
+    }
+
+    .news-desc{
+      color:var(--muted);
+      line-height:1.7;
+      margin-bottom:14px;
+    }
+
+    .news-footer{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .news-date{
+      color:var(--muted);
+      font-size:14px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .detail-btn{
+      border:none;
+      background:#eff6ff;
+      color:#1d4ed8;
+      padding:10px 14px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .detail-btn:hover{
+      background:#dbeafe;
+    }
+
+    .modal{
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:999;
+    }
+
+    .modal.show{
+      display:flex;
+    }
+
+    .modal-box{
+      width:100%;
+      max-width:760px;
+      background:#fff;
+      border-radius:26px;
+      box-shadow:0 20px 60px rgba(15,23,42,0.25);
+      overflow:hidden;
+      animation:pop 0.2s ease;
+    }
+
+    @keyframes pop{
+      from{
+        transform:scale(0.96);
+        opacity:0;
+      }
+      to{
+        transform:scale(1);
+        opacity:1;
+      }
+    }
+
+    .modal-head{
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      padding:24px;
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      align-items:flex-start;
+    }
+
+    .modal-head h3{
+      font-size:26px;
+      line-height:1.4;
+      margin-bottom:10px;
+    }
+
+    .modal-meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .modal-chip{
+      background:rgba(255,255,255,0.16);
+      border:1px solid rgba(255,255,255,0.18);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .close-btn{
+      border:none;
+      background:rgba(255,255,255,0.16);
+      color:#fff;
+      width:42px;
+      height:42px;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:18px;
+      flex-shrink:0;
+    }
+
+    .modal-body{
+      padding:24px;
+    }
+
+    .modal-body p{
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:16px;
+      font-size:15px;
+    }
+
+    .modal-note{
+      background:#f8fbff;
+      border:1px solid #dbeafe;
+      color:#1e40af;
+      border-radius:18px;
+      padding:16px;
+      font-size:14px;
+      line-height:1.6;
+      font-weight:700;
+    }
+
+    .modal-actions{
+      padding:0 24px 24px;
+      display:flex;
+      justify-content:flex-end;
+    }
+
+    .ok-btn{
+      border:none;
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      padding:12px 18px;
+      border-radius:12px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    @media (max-width: 900px){
+      .layout{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:28px;
+      }
+    }
+
+    @media (max-width: 600px){
+      .container,.topbar{
+        padding-left:14px;
+        padding-right:14px;
+      }
+
+      .hero,.side-card,.news-wrap,.modal-head,.modal-body{
+        padding:20px;
+      }
+
+      .news-title{
+        font-size:19px;
+      }
+
+      .modal-head h3{
+        font-size:22px;
+      }
+
+      .modal-actions{
+        padding:0 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <a href="main-soldier.html" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>БУЦАХ</span>
+    </a>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <div>
+        <h1>Мэдээ мэдээлэл</h1>
+        <p>Шинэ мэдэгдэл, анхааруулга, сургалт болон албаны холбогдох мэдээллүүдийг энэ хэсгээс харна.</p>
+      </div>
+      <div class="hero-badge">
+        <i class="fa-solid fa-bullhorn"></i> Сүүлийн мэдээнүүд
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="card side-card">
+        <div class="side-title">Мэдээний ангилал</div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-bell"></i></div>
+          <div>
+            <strong>Зарлал</strong>
+            <span>Жагсаал, хурал, цагийн өөрчлөлттэй холбоотой мэдээлэл.</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div>
+            <strong>Аюулгүй байдал</strong>
+            <span>Анхааруулга, аюулгүй ажиллагааны зааварчилгаа.</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <strong>Сургалт</strong>
+            <span>Тест, хичээл, бэлтгэл сургуулилалтын мэдээлэл.</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <strong>Шинэчлэлт</strong>
+            <span>Хамгийн сүүлийн мэдээ дээд хэсэгт байрлана.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card news-wrap">
+        <div class="section-head">
+          <div>
+            <h2>Ирсэн мэдээ, мэдээлэл</h2>
+            <p>Өдөр тутмын ажил, зохион байгуулалттай холбоотой мэдээллийг анхаарч уншина уу.</p>
+          </div>
+          <div class="news-pill">4 мэдээ</div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-meta">
+            <span class="tag blue"><i class="fa-solid fa-bullhorn"></i> Зарлал</span>
+            <span class="tag orange"><i class="fa-solid fa-star"></i> Чухал</span>
+          </div>
+          <div class="news-title">Өглөөний жагсаал 08:00 цагт болно</div>
+          <div class="news-desc">
+            Маргааш өглөөний жагсаал 08:00 цагт явагдах тул нийт бүрэлдэхүүн тогтоосон цагт жагсаалын талбайд бэлэн байна.
+          </div>
+          <div class="news-footer">
+            <div class="news-date"><i class="fa-regular fa-clock"></i> Өнөөдөр, 07:30</div>
+            <button class="detail-btn"
+              data-title="Өглөөний жагсаал 08:00 цагт болно"
+              data-date="Өнөөдөр, 07:30"
+              data-category="Зарлал"
+              data-body="Маргааш өглөөний жагсаал 08:00 цагт явагдах тул нийт бүрэлдэхүүн тогтоосон цагт жагсаалын талбайд бүрэн бэлэн байна. Дүрэмт хувцасны бүрэн байдлыг шалгаж, хоцролтгүй ирэхийг анхааруулж байна.
+
+Жагсаалын үеэр тухайн өдрийн үүрэг чиглэл, зохион байгуулалтын мэдээлэл өгөгдөнө. Салаа, тасгийн дарга нар бүрэлдэхүүний бэлэн байдлыг урьдчилан хангаж ажиллана."
+            >Дэлгэрэнгүй</button>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-meta">
+            <span class="tag red"><i class="fa-solid fa-shield-halved"></i> Аюулгүй байдал</span>
+          </div>
+          <div class="news-title">Аюулгүй ажиллагааны заавар шинэчлэгдсэн</div>
+          <div class="news-desc">
+            Галын аюулгүй ажиллагааны шинэчилсэн заавар мөрдөгдөж эхэлсэн тул холбогдох баримт бичгийг журам, зааврын хэсгээс уншиж танилцана уу.
+          </div>
+          <div class="news-footer">
+            <div class="news-date"><i class="fa-regular fa-calendar"></i> Өчигдөр</div>
+            <button class="detail-btn"
+              data-title="Аюулгүй ажиллагааны заавар шинэчлэгдсэн"
+              data-date="Өчигдөр"
+              data-category="Аюулгүй байдал"
+              data-body="Галын аюулгүй ажиллагааны шинэчилсэн заавар мөрдөгдөж эхэлсэн. Алба хаагч бүр зааврын өөрчлөлттэй танилцаж, өдөр тутмын үйл ажиллагаандаа мөрдөх шаардлагатай.
+
+Шинэчилсэн зааварт тоног төхөөрөмжийн шалгалт, ослын үеийн мэдээлэл дамжуулах дараалал, хамгаалах хэрэгслийн хэрэглээтэй холбоотой нэмэлт заалтууд орсон байгаа."
+            >Дэлгэрэнгүй</button>
+          </div>
+        </div>
+
+        <div class="news-item">
+          <div class="news-meta">
+            <span class="tag blue"><i class="fa-solid fa-graduation-cap"></i> Сургалт</span>
+          </div>
+          <div class="news-title">Тактикийн сургалт Баасан гарагт явагдана</div>
+          <div class="news-desc">
+            Баасан гарагийн 14:00 цагт тактикийн дадлага сургалт явагдах тул холбогдох бэлтгэлийг урьдчилан хангана.
+          </div>
+          <div class="news-footer">
+            <div class="news-date"><i class="fa-regular fa-calendar"></i> 2026-03-14</div>
+            <button class="detail-btn"
+              data-title="Тактикийн сургалт Баасан гарагт явагдана"
+              data-date="2026-03-14"
+              data-category="Сургалт"
+              data-body="Баасан гарагийн 14:00 цагт тактикийн дадлага сургалт явагдана. Сургалтад оролцох алба хаагчид хувийн бэлтгэл, хэрэгслийн бүрэн байдлыг урьдчилан шалгаж бэлэн байдал хангасан байна.
+
+Сургалтын хөтөлбөрт аврах ажиллагааны уялдаа, дуудлага хүлээн авах үеийн зохион байгуулалт, тактикийн хөдөлгөөнүүд багтсан."
+            >Дэлгэрэнгүй</button>
+          </div>
+        </div>
+
+        <div class="news-item" style="margin-bottom:0;">
+          <div class="news-meta">
+            <span class="tag orange"><i class="fa-solid fa-file-pen"></i> Тест</span>
+          </div>
+          <div class="news-title">Онлайн тест 15:00 цаг хүртэл идэвхтэй</div>
+          <div class="news-desc">
+            Галын аюулгүй ажиллагааны онлайн тест өнөөдөр 15:00 цаг хүртэл нээлттэй байгаа тул хугацаандаа багтаан өгнө үү.
+          </div>
+          <div class="news-footer">
+            <div class="news-date"><i class="fa-regular fa-clock"></i> Өнөөдөр</div>
+            <button class="detail-btn"
+              data-title="Онлайн тест 15:00 цаг хүртэл идэвхтэй"
+              data-date="Өнөөдөр"
+              data-category="Тест"
+              data-body="Галын аюулгүй ажиллагааны онлайн тест өнөөдөр 15:00 цаг хүртэл идэвхтэй байна. Тестийг хугацаанд нь бөглөөгүй тохиолдолд систем хаагдахыг анхаарна уу.
+
+Тест өгөхдөө асуулт бүрийг анхааралтай уншиж, нэг удаагийн илгээлтээр хариугаа баталгаажуулна."
+            >Дэлгэрэнгүй</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="newsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Мэдээний гарчиг</h3>
+          <div class="modal-meta">
+            <div class="modal-chip" id="modalCategory">Ангилал</div>
+            <div class="modal-chip" id="modalDate">Огноо</div>
+          </div>
+        </div>
+        <button class="close-btn" id="closeModal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p id="modalBody"></p>
+        <div class="modal-note">
+          Анхааруулга: Дээрх мэдээллийг цаг тухайд нь уншиж, шаардлагатай тохиолдолд шууд удирдлагаас нэмэлт чиглэл авна.
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="ok-btn" id="okModal">Ойлголоо</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("newsModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalDate = document.getElementById("modalDate");
+    const modalBody = document.getElementById("modalBody");
+
+    const detailButtons = document.querySelectorAll(".detail-btn");
+    const closeModalBtn = document.getElementById("closeModal");
+    const okModalBtn = document.getElementById("okModal");
+
+    detailButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        modalTitle.textContent = button.dataset.title;
+        modalCategory.textContent = button.dataset.category;
+        modalDate.textContent = button.dataset.date;
+        modalBody.textContent = button.dataset.body;
+        modal.classList.add("show");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("show");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    okModalBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

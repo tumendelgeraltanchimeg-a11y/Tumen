@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ирц бүртгэл</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+:root{
+--primary:#2563eb;
+--primary-dark:#1e3a8a;
+--bg:#f4f7fb;
+--card:#ffffff;
+--text:#0f172a;
+--muted:#64748b;
+--border:#e2e8f0;
+--radius:18px;
+--shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+background:linear-gradient(180deg,#eef4ff 0%,#f8fbff 180px,var(--bg) 180px);
+color:var(--text);
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.back-btn{
+display:inline-flex;
+gap:8px;
+align-items:center;
+background:#0f172a;
+color:white;
+padding:8px 14px;
+border-radius:10px;
+text-decoration:none;
+font-size:14px;
+font-weight:700;
+margin-bottom:14px;
+}
+
+.hero{
+background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+color:white;
+padding:18px 20px;
+border-radius:var(--radius);
+margin-bottom:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.hero h1{
+font-size:22px;
+margin-bottom:4px;
+}
+
+.hero p{
+font-size:13px;
+opacity:.9;
+}
+
+.hero-badge{
+background:rgba(255,255,255,.15);
+padding:6px 12px;
+border-radius:12px;
+font-size:13px;
+font-weight:700;
+}
+
+.card{
+background:var(--card);
+border-radius:var(--radius);
+padding:18px;
+box-shadow:var(--shadow);
+border:1px solid var(--border);
+}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:12px;
+}
+
+.section-head h2{
+font-size:18px;
+}
+
+.pill{
+background:#ecfdf3;
+color:#15803d;
+font-weight:700;
+padding:6px 10px;
+border-radius:999px;
+font-size:12px;
+}
+
+.status-box{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#f8fbff;
+border:1px solid #dbeafe;
+padding:16px;
+border-radius:14px;
+margin-bottom:12px;
+flex-wrap:wrap;
+}
+
+.name{
+font-size:20px;
+font-weight:800;
+margin-bottom:4px;
+}
+
+.sub{
+font-size:13px;
+color:var(--muted);
+}
+
+.badge{
+background:#3b82f6;
+color:white;
+padding:10px 16px;
+border-radius:14px;
+font-weight:800;
+font-size:14px;
+}
+
+.note{
+background:#fff7ed;
+border:1px solid #fed7aa;
+padding:10px 12px;
+border-radius:12px;
+font-size:12px;
+color:#9a3412;
+font-weight:700;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="main-soldier.html" class="back-btn">
+<i class="fa-solid fa-arrow-left"></i>
+БУЦАХ
+</a>
+
+<div class="hero">
+
+<div>
+<h1>Ирц бүртгэл</h1>
+<p>Алба хаагчийн өнөөдрийн ирцийн төлөв.</p>
+</div>
+
+<div class="hero-badge">
+<i class="fa-solid fa-user"></i> Миний ирц
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="section-head">
+<h2>Миний ирцийн төлөв</h2>
+<div class="pill">Өнөөдөр</div>
+</div>
+
+<div class="status-box">
+
+<div>
+<div class="name">Туваан Сэргэлэн</div>
+<div class="sub">Ахмад • Ангийн захирагч</div>
+<div class="sub">98006669</div>
+</div>
+
+<div class="badge">
+Тусгай ажил
+</div>
+
+</div>
+
+<div class="note">
+Анхааруулга: Ирцийн төлөвийг зөвхөн эрх бүхий албан тушаалтан өөрчилнө.
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

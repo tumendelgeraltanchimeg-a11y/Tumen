@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алба хаагчийн систем</title>
+  <style>
+    :root{
+      --primary:#1d4ed8;
+      --primary-dark:#1e3a8a;
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+      color:var(--text);
+    }
+
+    .topbar{
+      background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:#fff;
+      padding:20px;
+      text-align:center;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .wrapper{
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px;
+    }
+
+    .welcome{
+      background:#fff;
+      border-radius:20px;
+      padding:20px 24px;
+      margin-bottom:24px;
+      box-shadow:0 10px 25px rgba(15,23,42,0.06);
+    }
+
+    .welcome h2{
+      margin:0 0 8px;
+      font-size:24px;
+    }
+
+    .welcome p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:22px;
+      padding:28px 20px;
+      text-decoration:none;
+      color:var(--text);
+      box-shadow:0 10px 25px rgba(15,23,42,0.06);
+      transition:0.2s ease;
+      text-align:center;
+    }
+
+    .card:hover{
+      transform:translateY(-4px);
+    }
+
+    .icon{
+      font-size:42px;
+      margin-bottom:12px;
+    }
+
+    .title{
+      font-size:20px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .desc{
+      font-size:14px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">NEMA CLOUD</div>
+
+  <div class="wrapper">
+    <div class="welcome">
+      <h2>Алба хаагчийн үндсэн цэс</h2>
+      <p>Та доорх цэснүүдээс өөрийн эрхийн дагуу ашиглана.</p>
+    </div>
+
+    <div class="grid">
+      <a href="attendance.html" class="card">
+        <div class="icon">📅</div>
+        <div class="title">Алба хаагчийн ирц</div>
+        <div class="desc">Өөрийн ирцийн мэдээлэл харах</div>
+      </a>
+
+      <a href="gaus.html" class="card">
+        <div class="icon">📋</div>
+        <div class="title">ГАУС бүртгэлийн хуудас</div>
+        <div class="desc">Бүртгэлийн мэдээлэл харах</div>
+      </a>
+
+      <a href="test.html" class="card">
+        <div class="icon">📝</div>
+        <div class="title">Тест өгөх</div>
+        <div class="desc">Онлайн шалгалт өгөх хэсэг</div>
+      </a>
+
+      <a href="news.html" class="card">
+        <div class="icon">📢</div>
+        <div class="title">Мэдээ мэдээлэл</div>
+        <div class="desc">Ирсэн мэдээ, зарлал харах</div>
+      </a>
+
+      <a href="rules.html" class="card">
+        <div class="icon">📚</div>
+        <div class="title">Журам, заавар</div>
+        <div class="desc">Дотоод журам, зааврууд</div>
+      </a>
+
+      <a href="score.html" class="card">
+        <div class="icon">🏆</div>
+        <div class="title">Дүнгийн сан</div>
+        <div class="desc">Өөрийн дүн, үнэлгээ харах</div>
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
